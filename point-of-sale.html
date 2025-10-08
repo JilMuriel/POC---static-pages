@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+        :root {
+            --clr-primary-dark: #8b2323;
+            --clr-primary-red: #a83232;
+            --clr-background: #f9f9f9;
+            --clr-text-dark: #242424;
+            --clr-text-light: #808080;
+            --clr-text-name: #3c3c3c;
+            --clr-border: #d9d9d9;
+            --clr-instock: #8b2323;
+            --clr-icon-dark: #3c3c3c;
+            --radius-side-menu: 30px;
+            --radius-card: 10px;
+            --radius-button: 5px;
+            --shadow-card: 0px 4px 28px 0px rgba(28, 17, 60, 0.06);
+            --pos-primary-red: #7A1F1F;
+            --pos-bg-light: #f5f5f5;
+            --pos-border-color: #ddd;
+            --pos-accent-yellow: #e6b800;
+            --pos-success-green: #228b22;
+            --pos-card-border: #f0f0f0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: var(--clr-background);
+            color: var(--clr-text-dark);
+            min-height: 100vh;
+        }
+
+        .point-of-sale {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .side-menu {
+            width: 210px;
+            background: var(--clr-primary-dark);
+            border-top-right-radius: var(--radius-side-menu);
+            border-bottom-right-radius: var(--radius-side-menu);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 0 20px 0;
+            flex-shrink: 0;
+            overflow: hidden
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            width: 40px;
+            margin-bottom: 8px;
+        }
+        .logo-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .menu-items ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+        .menu-item {
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.7;
+            transition: opacity 0.2s, background 0.2s, border-radius 0.2s;
+            margin: 0 10px;
+            border-radius: var(--radius-card);
+        }
+        .menu-item a:hover {
+            background: rgba(168, 50, 50, 0.8);
+            opacity: 1;
+        }
+        .menu-item.active a {
+            background: var(--clr-primary-red);
+            border-radius: var(--radius-card);
+            opacity: 1;
+            font-weight: 500;
+        }
+        .menu-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px 15px 30px;
+            border-bottom: 1px solid var(--pos-border-color);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .back-icon {
+            color: var(--clr-text-name);
+            font-size: 18px;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--clr-text-dark);
+            margin: 0;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .notification-icon {
+            font-size: 20px;
+            color: var(--clr-icon-dark);
+        }
+        .user-profile {
+            width: 32px;
+            height: 32px;
+            background: var(--clr-primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            font-weight: 500;
+        }
+        .user-profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .pos-body {
+            display: flex;
+            flex: 1;
+            padding: 20px 40px 20px 30px;
+            gap: 20px;
+            background: var(--pos-bg-light);
+            overflow: hidden;
+        }
+
+        .products-area {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .products-card {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .search-and-new {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .search-bar {
+            flex: 1;
+            position: relative;
+        }
+        .search-bar input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px 10px 8px 35px;
+            border: 1px solid var(--pos-border-color);
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+            background: #f1f1f1;
+        }
+        .search-bar .fa-search {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+        }
+
+        .category-select {
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid var(--pos-border-color);
+            border-radius: 5px;
+            background: white;
+            appearance: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--clr-text-dark);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            padding-right: 25px;
+        }
+
+        .new-product-btn {
+            padding: 8px 15px;
+            background: var(--pos-primary-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-filters {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 15px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--pos-border-color);
+            margin-bottom: 15px;
+        }
+        .product-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--pos-border-color);
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--clr-text-dark);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .filter-btn.active {
+            background: var(--pos-primary-red);
+            color: white;
+            border-color: var(--pos-primary-red);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            padding-bottom: 20px;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+        .product-grid::-webkit-scrollbar {
+            display: none;
+        }
+        .product-grid {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: var(--radius-card);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 12px;
+            position: relative;
+            text-align: left;
+            overflow: hidden;
+            transition: transform 0.1s, box-shadow 0.1s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            border: 1px solid #eee;
+        }
+
+        .product-card .name {
+            font-weight: 500;
+            margin: 0 0 3px 0;
+            font-size: 13px;
+            color: var(--clr-text-name);
+        }
+
+        .product-card .price {
+            color: var(--clr-primary-red);
+            font-weight: 600;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .product-card .add-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--pos-accent-yellow);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 16px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        .order-summary-area {
+            width: 380px;
+            background: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            flex-shrink: 0;
+        }
+
+        .order-existing-search {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .order-existing-search input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px 10px 8px 35px;
+            border: 1px solid var(--pos-border-color);
+            border-radius: 5px;
+            background: #f1f1f1;
+            outline: none;
+            font-size: 14px;
+        }
+        .order-existing-search .fa-search {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+        }
+
+        .order-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .meta-dropdown {
+            box-sizing: border-box;
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid var(--pos-border-color);
+            border-radius: 5px;
+            background: white;
+            appearance: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--clr-text-dark);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            padding-right: 25px;
+        }
+
+        .order-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 0;
+        }
+
+        .order-id {
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--pos-border-color);
+            padding: 0 0 10px 0;
+            margin: 0 0 15px 0;
+            color: var(--clr-text-dark);
+        }
+
+        .order-items-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+            margin-bottom: 15px;
+            max-height: 280px;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .order-items-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .order-items-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .order-items-list::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+        .order-items-list::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+
+        .order-item {
+            padding: 12px 15px;
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: var(--radius-card);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        .order-item:last-child {
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .item-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .item-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--clr-text-dark);
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: var(--clr-primary-red);
+            font-size: 15px;
+        }
+
+        .item-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .item-details .remove-btn {
+            color: var(--clr-primary-red);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .qty-control button {
+            width: 22px;
+            height: 22px;
+            border: none;
+            background: #f1f1f1;
+            cursor: pointer;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0;
+            font-size: 14px;
+        }
+        .qty-control span {
+            padding: 0 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--clr-text-dark);
+        }
+
+        .add-notes-btn {
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+            cursor: pointer;
+            font-style: italic;
+            border: 1px solid #ccc;
+            padding: 4px 8px;
+            border-radius: 3px;
+            background: white;
+            font-style: normal;
+        }
+
+        .order-totals {
+            padding: 15px;
+            border-radius: var(--radius-card);
+            margin-top: 10px;
+            background: var(--pos-bg-light);
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .total-line.promo .label, .total-line.voucher .label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .total-line .label i {
+            color: var(--clr-text-light);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .total-line .label {
+            color: var(--clr-text-light);
+        }
+
+        .total-line.final-total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 1px solid var(--pos-border-color);
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .total-line .value {
+            font-weight: 600;
+            color: var(--clr-text-dark);
+        }
+
+        .order-actions {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .btn-kot {
+            background: var(--pos-primary-red);
+            color: white;
+            grid-column: 1 / 2;
+        }
+
+        .btn-draft {
+            background: white;
+            color: var(--pos-primary-red);
+            border: 1px solid var(--pos-primary-red);
+            grid-column: 2 / 3;
+            padding: 12px 5px;
+        }
+
+        .btn-payment {
+            grid-column: 1 / 3;
+            background: var(--pos-success-green);
+            color: white;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="point-of-sale">
+        <aside class="side-menu">
+            <div class="logo">
+                <img src="assets/logo.png" alt="ATIERA Logo" /> 
+            </div>
+            <nav class="menu-items">
+                <ul>
+                    <li class="menu-item">
+                        <a href="#"><i class="fas fa-home menu-icon"></i><span class="menu-label">Dashboard</span></a>
+                    </li>
+                    <li class="menu-item active">
+                        <a href=""><i class="fas fa-cash-register menu-icon"></i><span class="menu-label">POS</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="menu-management.html"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Menu</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"><i class="fas fa-user-tie menu-icon"></i><span class="menu-label">Staff</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="inventory.html"><i class="fas fa-boxes menu-icon"></i><span class="menu-label">Inventory</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"><i class="fas fa-file-alt menu-icon"></i><span class="menu-label">Reports</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Order/Table</span></a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"><i class="fas fa-calendar-alt menu-icon"></i><span class="menu-label">Reservation</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="main-header">
+                <div class="header-left">
+                    <i class="fas fa-chevron-left back-icon"></i>
+                    <h1 class="title">Point-of-Sale</h1>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell notification-icon"></i>
+                    <div class="user-profile"><img src="avatar-placeholder.png" alt="User" /></div>
+                </div>
+            </header>
+            
+            <div class="pos-body">
+                <section class="products-area">
+                    <div class="products-card"> 
+                        <div class="search-and-new">
+                            <div class="search-bar">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search in products">
+                            </div>
+                            <select class="category-select">
+                                <option>All Category</option>
+                            </select>
+                            <button class="new-product-btn"><i class="fas fa-plus"></i> New</button>
+                        </div>
+
+                        <div class="product-filters">
+                            <button class="filter-btn active">Show All</button>
+                            <button class="filter-btn">Best Sellers</button>
+                            <button class="filter-btn">Appetizer / Starters</button>
+                            <button class="filter-btn">Soups</button>
+                            <button class="filter-btn">Noodles</button>
+                            <button class="filter-btn">Rice Meals / Entrées</button>
+                            <button class="filter-btn">Desserts</button>
+                            <button class="filter-btn">Drinks</button>
+                        </div>
+
+                        <div class="product-grid" id="product-grid"></div>
+                    </div>
+                </section>
+
+                <aside class="order-summary-area">
+                    <div class="order-existing-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search in existing">
+                    </div>
+
+                    <div class="order-meta">
+                        <select class="meta-dropdown">
+                            <option>Dine-in</option>
+                        </select>
+                        <select class="meta-dropdown">
+                            <option>Table 3</option>
+                        </select>
+                    </div>
+
+                    <div class="order-container">
+                        <h2 class="order-id">Order #001</h2>
+
+                        <div class="order-items-list" id="order-items">
+                            <div class="order-item">
+                                <div class="item-main">
+                                    <span class="item-name">Pad Thai</span>
+                                    <span class="item-price">₱798</span>
+                                </div>
+                                <div class="item-details">
+                                    <a href="#" class="remove-btn" onclick="removeItem(1); return false;">Remove</a>
+                                    <div class="qty-control">
+                                        <button onclick="updateQty(1, -1)">-</button>
+                                        <span>2</span>
+                                        <button onclick="updateQty(1, 1)">+</button>
+                                    </div>
+                                    <a href="#" class="add-notes-btn">Add Notes</a>
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-main">
+                                    <span class="item-name">Pad Thai</span>
+                                    <span class="item-price">₱399</span>
+                                </div>
+                                <div class="item-details">
+                                    <a href="#" class="remove-btn" onclick="removeItem(2); return false;">Remove</a>
+                                    <div class="qty-control">
+                                        <button onclick="updateQty(2, -1)">-</button>
+                                        <span>1</span>
+                                        <button onclick="updateQty(2, 1)">+</button>
+                                    </div>
+                                    <a href="#" class="add-notes-btn">Add Notes</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-totals">
+                            <div class="total-line">
+                                <span class="label">Sub Total:</span>
+                                <span class="value" id="subtotal">₱1,197</span>
+                            </div>
+                            <div class="total-line promo">
+                                <span class="label">Promo Code:<i class="fas fa-edit"></i></span>
+                                <span class="value">- ₱0</span>
+                            </div>
+                            <div class="total-line voucher">
+                                <span class="label">Voucher:<i class="fas fa-edit"></i></span>
+                                <span class="value">- ₱100</span>
+                            </div>
+                            <div class="total-line final-total">
+                                <span class="label">Total:</span>
+                                <span class="value" id="total">₱1,097</span>
+                            </div>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="btn btn-kot">KOT & Print</button>
+                            <button class="btn btn-draft">Save as Draft</button>
+                            <button class="btn btn-payment">Bill & Payment</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 3, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 4, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 5, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 6, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 7, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 8, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 9, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+        ];
+
+        // Default cart state
+        let cart = [
+            { id: 1, name: "Pad Thai", price: 399, qty: 2 },
+            { id: 2, name: "Pad Thai", price: 399, qty: 1 },
+        ];
+
+        const PROMO_DISCOUNT = 0;
+        const VOUCHER_DISCOUNT = 100;
+
+        // --- 2. DOM Elements ---
+        const productGridEl = document.getElementById("product-grid");
+        const orderItemsContainer = document.getElementById("order-items");
+        const subtotalEl = document.getElementById("subtotal");
+        const totalEl = document.getElementById("total");
+
+        // --- 3. Core Functions ---
+
+        function formatCurrency(amount) {
+            return `₱${amount.toLocaleString('en-US')}`;
+        }
+
+        function renderProducts() {
+            productGridEl.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <img src="${product.img}" alt="${product.name} Image" 
+                         onerror="this.onerror=null;this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJ/gpPAAAAPFBMVEUAAABgYGBgYGBhYWBgYGBgYGBhYWBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGDWfOq7AAAAFHN6a0t7X6B+d3yGg4KHjI2OkpSWl6i5F/6cAAAAW0lEQVR4nO3dOQ7DIBAFQE/j5uPZ/8v3M2pTihFChrD84/Nl98xmMpk8P5PZ+c7m8n2Zzc/Mfn/z+b2ZnS8eI8fLzP5iEwAAgJgBAADMAAAAZgAAgDkAAADMAAAA4g8AAGMAAADMAEAAFgAAAOwAAAB2AAAAOxqAAAA7mowAAAA4G4g/wAAgDcAAADcAAAAOwAAAO4AAADcAAAAOwAAAO4AAADcAAAAOwAAAO7n5gAAAOcAAADgDwAAfP2YAAAA5gAAAObn5gAAAOfn5gAAAA4AAAB2AAAAOAAAAOwAAADgDwAAePs0AAAA4AAAAOAAAADmAAAAOAAAADgDwAAAH0NAAAAzAAAAOYAAADmAAAAOAAAADgDwAAAHcAAADmAAAAOwAAAOwAAABmAAAAOwAAADcAAAAOAAAADgDwAAAGYAAADmAAAAOwAAAOwAAAB2AAAAOAAAADcAAAAOAAAADgDwAAAGYAAAAOAAAAOAAAADcAAADgAAAA/zUAAAC738/MzqfNfnx/dD8AAAAAbhPz88vMfnyHAAAAAElFTkSuQmCC';">
+                    <p class="name">${product.name}</p>
+                    <p class="price">${formatCurrency(product.price)}</p>
+                    <button class="add-btn" data-id="${product.id}">+</button>
+                </div>
+            `).join('');
+
+            // Attach event listeners to the new '+' buttons
+            document.querySelectorAll(".product-card .add-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = parseInt(btn.dataset.id);
+                    addItemToCart(id);
+                });
+            });
+        }
+
+        function calculateTotals() {
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let finalTotal = subtotal - PROMO_DISCOUNT - VOUCHER_DISCOUNT;
+            
+            if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
+            const promoValueEl = document.querySelector('.total-line.promo .value');
+            if (promoValueEl) promoValueEl.textContent = `- ${formatCurrency(PROMO_DISCOUNT)}`;
+            const voucherValueEl = document.querySelector('.total-line.voucher .value');
+            if (voucherValueEl) voucherValueEl.textContent = `- ${formatCurrency(VOUCHER_DISCOUNT)}`;
+            if (totalEl) totalEl.textContent = formatCurrency(finalTotal < 0 ? 0 : finalTotal);
+        }
+
+        function renderCart() {
+            orderItemsContainer.innerHTML = "";
+
+            cart.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "order-item";
+                div.innerHTML = `
+                    <div class="item-main">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">${formatCurrency(item.price * item.qty)}</span>
+                    </div>
+                    <div class="item-details">
+                        <a href="#" class="remove-btn" onclick="removeItem(${item.id}); return false;">Remove</a>
+                        <div class="qty-control">
+                            <button onclick="updateQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                        <a href="#" class="add-notes-btn">Add Notes</a>
+                    </div>
+                `;
+                orderItemsContainer.appendChild(div);
+            });
+            
+            calculateTotals();
+        }
+
+        function addItemToCart(id) {
+            const product = products.find(p => p.id === id);
+            // NOTE: Using mappedId to prevent conflicts with initial cart state (ID 1, 2)
+            const mappedId = id === 3 ? 100 : id; 
+
+            const existing = cart.find(item => item.id === mappedId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id: mappedId, name: product.name, price: product.price, qty: 1 });
+            }
+            renderCart();
+        }
+
+        window.updateQty = function(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            if (item.qty + delta <= 0) {
+                window.removeItem(id);
+            } else {
+                item.qty += delta;
+                renderCart();
+            }
+        }
+
+        window.removeItem = function(id) {
+            cart = cart.filter(i => i.id !== id);
+            renderCart();
+        }
+
+        // --- 4. Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+        });
+    </script>
+</body>
+</html>

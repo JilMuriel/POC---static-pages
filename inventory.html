@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <style>
+    :root {
+      --clr-primary-dark: #8b2323;
+      --clr-primary-red: #a83232;
+      --clr-background: #f9f9f9;
+      --clr-text-dark: #242424;
+      --clr-text-light: #808080;
+      --clr-text-name: #3c3c3c;
+      --clr-border: #d9d9d9;
+      --clr-instock: #8b2323;
+      --clr-icon-dark: #3c3c3c;
+      --radius-side-menu: 30px;
+      --radius-card: 10px;
+      --radius-button: 5px;
+      --shadow-card: 0px 4px 28px 0px rgba(28, 17, 60, 0.06);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--clr-background);
+      color: var(--clr-text-dark);
+      min-height: 100vh;
+    }
+
+    .menu-management {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- Sidebar --- */
+    .side-menu {
+      width: 210px;
+      background: var(--clr-primary-dark);
+      border-top-right-radius: var(--radius-side-menu);
+      border-bottom-right-radius: var(--radius-side-menu);
+      display: flex;
+      flex-direction: column;
+      padding: 40px 0 20px 0;
+      flex-shrink: 0;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .logo img {
+      width: 40px;
+      margin-bottom: 8px;
+    }
+    .logo-text {
+      color: white;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .menu-items ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .menu-item {
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    .menu-item a {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.7;
+      transition: opacity 0.2s, background 0.2s, border-radius 0.2s;
+      margin: 0 10px;
+      border-radius: var(--radius-card);
+    }
+    .menu-item a:hover {
+      background: rgba(168, 50, 50, 0.8);
+      opacity: 1;
+    }
+    .menu-item.active a {
+      background: var(--clr-primary-red);
+      border-radius: var(--radius-card);
+      opacity: 1;
+      font-weight: 500;
+    }
+    .menu-icon {
+      width: 18px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* --- Main Content Header --- */
+    .content {
+      flex: 1;
+      padding: 25px 40px 32px 30px;
+      min-width: 0;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .back-icon {
+      color: #3c3c3c;
+      font-size: 18px;
+    }
+    .title {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--clr-text-dark);
+      margin: 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .notification-icon {
+      font-size: 20px;
+      color: var(--clr-icon-dark);
+    }
+    .user-profile {
+      width: 32px;
+      height: 32px;
+      background: var(--clr-primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: white;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-management">
+    <aside class="side-menu">
+      <div class="logo">
+        <img src="logo-flame.png" alt="ATIÉRA Logo" />
+      </div>
+      <nav class="menu-items">
+        <ul>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-home menu-icon"></i><span class="menu-label">Dashboard</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="point-of-sale.html"><i class="fas fa-cash-register menu-icon"></i><span class="menu-label">POS</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="menu-management.html"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Menu</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-user-tie menu-icon"></i><span class="menu-label">Staff</span></a>
+          </li>
+          <li class="menu-item active">
+            <a href="#"><i class="fas fa-boxes menu-icon"></i><span class="menu-label">Inventory</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-file-alt menu-icon"></i><span class="menu-label">Reports</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Order/Table</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-calendar-alt menu-icon"></i><span class="menu-label">Reservation</span></a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="main-header">
+        <div class="header-left">
+          <i class="fas fa-chevron-left back-icon"></i>
+          <h1 class="title">Inventory Management</h1>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-bell notification-icon"></i>
+          <div class="user-profile"><span class="user-initials">TD</span></div>
+        </div>
+      </header>
+      <!-- Main content placeholder -->
+    </main>
+  </div>
+</body>
+</html>

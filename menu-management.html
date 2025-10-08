@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Management - Final</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --clr-primary-dark: #8b2323;
+      --clr-primary-red: #a83232;
+      --clr-background: #f9f9f9;
+      --clr-text-dark: #242424;
+      --clr-text-light: #808080;
+      --clr-text-name: #3c3c3c;
+      --clr-border: #d9d9d9;
+      --clr-instock: #8b2323;
+      --clr-icon-dark: #3c3c3c;
+      --radius-side-menu: 30px;
+      --radius-card: 10px;
+      --radius-button: 5px;
+      --shadow-card: 0px 4px 28px 0px rgba(28, 17, 60, 0.06);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--clr-background);
+      color: var(--clr-text-dark);
+      min-height: 100vh;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-button);
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: 500;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      outline: none;
+      white-space: nowrap;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-primary {
+      background: var(--clr-primary-dark);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #a83232;
+    }
+
+    .menu-management {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- Sidebar --- */
+    .side-menu {
+      width: 210px;
+      background: var(--clr-primary-dark);
+      border-top-right-radius: var(--radius-side-menu);
+      border-bottom-right-radius: var(--radius-side-menu);
+      display: flex;
+      flex-direction: column;
+      padding: 40px 0 20px 0;
+      flex-shrink: 0;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .logo img {
+      width: 40px;
+      margin-bottom: 8px;
+    }
+    .logo-text {
+      color: white;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .menu-items ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .menu-item {
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    .menu-item a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px; 
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.7;
+    transition: opacity 0.2s, background 0.2s, border-radius 0.2s;
+    margin: 0 10px;          /* 🔥 para hindi dumikit buong lapad */
+    border-radius: var(--radius-card); /* para rounded kahit hover */
+}
+
+    .menu-item a:hover {
+        background: rgba(168, 50, 50, 0.8);
+        opacity: 1;
+    }
+
+    .menu-item.active a {
+        background: var(--clr-primary-red);
+        border-radius: var(--radius-card);
+        opacity: 1;
+        font-weight: 500;
+    }
+
+    .menu-icon {
+      width: 18px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* --- Main Content --- */
+    .content {
+      flex: 1;
+      padding: 25px 40px 32px 30px;
+      min-width: 0;
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .back-icon {
+      color: #3c3c3c;
+      font-size: 18px;
+    }
+    .title {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--clr-text-dark);
+      margin: 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .notification-icon {
+      font-size: 20px;
+      color: var(--clr-icon-dark);
+    }
+    .user-profile {
+      width: 32px;
+      height: 32px;
+      background: var(--clr-primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: white;
+      font-weight: 500;
+    }
+
+    /* Categories Section */
+    .categories-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 20px;
+      color: var(--clr-text-name);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .categories-grid {
+      display: flex; 
+      gap: 15px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 40px 0;
+      overflow-x: auto; 
+      overflow-y: hidden; 
+      padding-bottom: 5px; 
+    }
+
+    .category {
+      flex: 0 0 150px; 
+      height: 90px; /* same as before */
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .category--active {
+      background: var(--clr-primary-red);
+      color: white;
+    }
+    .category--active .item-label,
+    .category--active .item-count {
+      color: white;
+    }
+    .category-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .item-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--clr-text-dark);
+      line-height: 1.2;
+    }
+    .item-count {
+      font-size: 13px;
+      color: var(--clr-text-light);
+      font-weight: 400;
+    }
+
+    /* --- Products Section --- */
+    .products-action-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    .products-table-header {
+      display: grid;
+      grid-template-columns: 20px 60px 2.5fr 1fr 1fr 1fr 1.5fr 70px;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--clr-border);
+      margin-bottom: 10px;
+      background: #f3f3f3; /* gray header background */
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+    .header-col {
+      color: var(--clr-text-light);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      line-height: 1.2;
+      padding: 0 5px;
+    }
+
+    .header-col:nth-child(4),
+    .header-col:nth-child(5),
+    .header-col:nth-child(6),
+    .header-col:nth-child(7) {
+      text-align: center;
+    }
+    .header-col:nth-child(8) {
+      text-align: right;
+    }
+
+    .products-list {
+      background: white;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+    .product-item {
+      display: grid;
+      grid-template-columns: 20px 60px 2.5fr 1fr 1fr 1fr 1.5fr 70px;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ededed;
+    }
+    .product-item:last-child {
+      border-bottom: none;
+    }
+
+    /* striping */
+    .product-item:nth-child(odd) {
+      background: #fafafa;
+    }
+    .product-item:nth-child(even) {
+      background: #fff;
+    }
+
+    .item-col {
+      padding: 0 5px;
+    }
+    .product-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #efefef;
+      display: block;
+    }
+    .name-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .product-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--clr-text-name);
+    }
+    .product-description {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--clr-text-light);
+    }
+
+    .id-col,
+    .stock-col {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--clr-text-dark);
+      line-height: 1.3;
+      text-align: center;
+    }
+    .category-col,
+    .price-col {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--clr-text-dark);
+      text-align: center;
+    }
+    .availability-col {
+      font-size: 14px;
+      font-weight: 400;
+      text-align: center;
+    }
+    .availability-instock {
+      color: var(--clr-instock);
+      font-weight: 500;
+    }
+
+    .actions-col {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-right: 15px;
+    }
+    .edit-icon,
+    .delete-icon {
+      font-size: 16px;
+      cursor: pointer;
+      color: #4d4d4d;
+      transition: color 0.2s;
+    }
+    .delete-icon {
+      color: var(--clr-primary-red);
+    }
+    
+     /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      justify-content: flex-end; 
+      z-index: 999;
+      overflow: hidden;
+    }
+
+        /* Panel */
+    .modal-panel {
+      background: #fff;
+      width: 380px;
+      height: 100vh;
+      padding: 25px;
+      box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      animation: slideIn 0.3s ease-out;
+      box-sizing: border-box;
+    }
+
+    /* Slide in animation */
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--clr-primary-dark);
+      margin: 0 0 10px;
+    }
+    .modal-divider {
+      border: none;
+      border-top: 1px solid var(--clr-border);
+      margin-bottom: 20px;
+    }
+
+    /* body scrollable only inside */
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden; /* ✅ remove horizontal scroll */
+      padding-right: 4px;
+    }
+
+    .icon-upload {
+      width: 150px;
+      height: 120px;
+      border-radius: 8px;
+      background: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-text-light);
+      margin-bottom: 25px;
+      cursor: pointer;
+    }
+    .icon-upload img {
+      width: 40px;
+      margin-bottom: 8px;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--clr-text-name);
+    }
+
+    .modal-input {
+      width: 100%; /* ✅ take full space without overflow */
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #e5e5e5;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 18px;
+      box-sizing: border-box; /* ✅ important to keep it inside panel */
+    }
+    
+    .modal-input.textarea {
+      height: 100px;
+      resize: none;
+      margin-bottom: 25px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 10px; /* ✅ gives space right after description */
+      padding-top: 10px;
+      border-top: 1px solid #eee; /* subtle separator */
+      flex-shrink: 0; /* ✅ don’t push footer out of view */
+    }
+    
+    .btn-cancel {
+      font-family: 'Poppins', sans-serif;
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: var(--clr-text-dark);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-save {
+      font-family: 'Poppins', sans-serif;
+      background: var(--clr-primary-dark);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .btn-save:hover {
+      background: var(--clr-primary-red);
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-management">
+    <aside class="side-menu">
+      <div class="logo">
+        <img src="logo-flame.png" alt="ATIÉRA Logo" />
+      </div>
+      <nav class="menu-items">
+        <ul>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-home menu-icon"></i><span class="menu-label">Dashboard</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="point-of-sale.html"><i class="fas fa-cash-register menu-icon"></i><span class="menu-label">POS</span></a>
+          </li>
+          <li class="menu-item active">
+            <a href="#"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Menu</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-user-tie menu-icon"></i><span class="menu-label">Staff</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="inventory.html"><i class="fas fa-boxes menu-icon"></i><span class="menu-label">Inventory</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-file-alt menu-icon"></i><span class="menu-label">Reports</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Order/Table</span></a>
+          </li>
+          <li class="menu-item">
+            <a href="#"><i class="fas fa-calendar-alt menu-icon"></i><span class="menu-label">Reservation</span></a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="main-header">
+        <div class="header-left">
+          <i class="fas fa-chevron-left back-icon"></i>
+          <h1 class="title">Menu Management</h1>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-bell notification-icon"></i>
+          <div class="user-profile"><span class="user-initials">TD</span></div>
+        </div>
+      </header>
+
+      <section class="categories-section">
+        <div class="categories-header">
+          <h2 class="section-title">Categories</h2>
+          <button class="btn btn-primary">Add New Category</button>
+        </div>
+        <ul class="categories-grid"></ul>
+      </section>
+
+      <section class="products-section">
+        <div class="products-action-header">
+          <button class="btn btn-primary" id="openModalMenu">Add Menu Item</button>
+        </div>
+
+        <div class="products-table-header">
+          <div class="header-col checkbox-col"></div>
+          <div class="header-col product-col">Product</div>
+          <div class="header-col name-col">Product Name</div>
+          <div class="header-col id-col">Item ID</div>
+          <div class="header-col category-col">Category</div>
+          <div class="header-col price-col">Price</div>
+          <div class="header-col availability-col">Availability</div>
+          <div class="header-col actions-col">Actions</div>
+        </div>
+
+        <div class="products-list">
+        </div>
+      </section>
+      
+      <!-- Add New Category Modal -->
+      <div class="modal-overlay" id="categoryModal">
+        <div class="modal-panel">
+          <h2 class="modal-title">Add New Category</h2>
+          <hr class="modal-divider" />
+
+          <div class="modal-body">
+            <!-- Category Name -->
+            <label class="modal-label">Category Name</label>
+            <input type="text" class="modal-input" placeholder="Enter Category name" />
+
+            <!-- Description -->
+            <label class="modal-label">Description</label>
+            <textarea class="modal-input textarea" placeholder="Write your category description here"></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-cancel" id="cancelBtn">Cancel</button>
+            <button class="btn-save">Save</button>
+          </div>
+        </div>
+      </div>
+	
+      <!-- Add New Menu Item Modal -->
+      <div class="modal-overlay" id="menuModal">
+        <div class="modal-panel">
+          <h2 class="modal-title">Add New Menu Item</h2>
+          <hr class="modal-divider" />
+
+          <div class="modal-body">
+            <!-- Image Upload -->
+            <label class="modal-label">Product Image</label>
+            <div class="icon-upload" id="uploadArea">
+              <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Upload Icon" />
+              <span>Click to upload</span>
+              <input type="file" id="productImage" accept="image/*" style="display:none" />
+            </div>
+
+            <!-- Product Name -->
+            <label class="modal-label">Product Name</label>
+            <input type="text" id="productName" class="modal-input" placeholder="Enter product name" />
+
+            <!-- Description -->
+            <label class="modal-label">Description</label>
+            <textarea id="productDescription" class="modal-input textarea" placeholder="Write product description here"></textarea>
+
+            <!-- Price -->
+            <label class="modal-label">Price</label>
+            <input type="text" id="productPrice" class="modal-input" placeholder="Enter price" />
+
+
+            <!-- Category -->
+            <label class="modal-label">Category</label>
+            <select id="productCategory" class="modal-input"></select>
+
+            <!-- Availability -->
+            <label class="modal-label">Availability</label>
+            <input type="text" id="productAvailability" class="modal-input" value="In Stock" readonly />
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-cancel" id="cancelMenuBtn">Cancel</button>
+            <button class="btn-save" id="saveMenuBtn">Save</button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("categoryModal");
+    const openBtn = document.querySelector(".categories-header .btn-primary");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    openBtn.addEventListener("click", () => {
+      modal.style.display = "flex";
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    // click outside to close
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    // Elements for Menu modal
+    const menuModal = document.getElementById("menuModal");
+    const openMenuBtn = document.getElementById("openModalMenu"); 
+    const cancelMenuBtn = document.getElementById("cancelMenuBtn");
+    const saveMenuBtn = document.getElementById("saveMenuBtn");
+    const productCategorySelect = document.getElementById("productCategory");
+    const categorySaveBtn = document.querySelector("#categoryModal .btn-save");
+
+    // Dynamic kapag nag-add ka ng new category)
+    let categories = []
+
+    // Open Menu modal
+    openMenuBtn.addEventListener("click", () => {
+      // Clear at reload categories
+      productCategorySelect.innerHTML = "";
+      categories.forEach(cat => {
+        let option = document.createElement("option");
+        option.value = cat;
+        option.textContent = cat;
+        productCategorySelect.appendChild(option);
+      });
+      menuModal.style.display = "flex";
+    });
+
+    // Close Menu modal
+    cancelMenuBtn.addEventListener("click", () => {
+      menuModal.style.display = "none";
+    });
+
+    // Image Upload Preview
+    const uploadArea = document.getElementById("uploadArea");
+    const productImageInput = document.getElementById("productImage");
+    let uploadedImage = "";
+
+    uploadArea.addEventListener("click", () => {
+      productImageInput.click();
+    });
+
+    productImageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          uploadedImage = event.target.result;
+          uploadArea.innerHTML = `<img src="${uploadedImage}" style="width:100%; height:120px; object-fit:cover; border-radius:8px;" />`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Save new menu item
+    saveMenuBtn.addEventListener("click", () => {
+      const name = document.getElementById("productName").value;
+      const desc = document.getElementById("productDescription").value;
+      const price = document.getElementById("productPrice").value;
+      const category = document.getElementById("productCategory").value;
+      const availability = document.getElementById("productAvailability").value;
+
+      if (!name || !price || !desc) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const productsList = document.querySelector(".products-list");
+      const newItem = document.createElement("div");
+      newItem.classList.add("product-item");
+
+      newItem.innerHTML = `
+        <div class="item-col checkbox-col"><input type="checkbox" /></div>
+        <div class="item-col product-col">
+          <img src="${uploadedImage || 'placeholder-chicken.png'}" alt="${name}" class="product-img" />
+        </div>
+        <div class="item-col name-col">
+          <div class="product-name">${name}</div>
+          <div class="product-description">${desc}</div>
+        </div>
+        <div class="item-col id-col">#${Math.floor(Math.random() * 9000) + 1000}</div>
+        <div class="item-col category-col">${category}</div>
+        <div class="item-col price-col">₱${price}</div>
+        <div class="item-col availability-col availability-instock">${availability}</div>
+        <div class="item-col actions-col">
+          <i class="fas fa-pencil-alt edit-icon"></i>
+          <i class="fas fa-trash-alt delete-icon"></i>
+        </div>
+      `;
+
+      productsList.appendChild(newItem);
+
+      // Reset modal fields
+      uploadedImage = "";
+      uploadArea.innerHTML = `
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Upload Icon" />
+        <span>Click to upload</span>
+        <input type="file" id="productImage" accept="image/*" style="display:none" />
+      `;
+      document.getElementById("productName").value = "";
+      document.getElementById("productDescription").value = "";
+      document.getElementById("productPrice").value = "";
+
+      menuModal.style.display = "none";
+
+      const cat = categories.find(c => c.name === category);
+      if (cat) {
+        cat.count++; // increment count
+        // Update the category UI
+        const li = document.querySelector(`.category[data-category-name="${category}"]`);
+        if (li) {
+          li.querySelector(".item-count").textContent = `${cat.count} items`;
+        }
+      }
+    });
+
+      // click outside to close Menu modal
+      menuModal.addEventListener("click", (e) => {
+        if (e.target === menuModal) {
+          menuModal.style.display = "none";
+        }
+      });
+
+      //Add New Category Functionality
+      categorySaveBtn.addEventListener("click", () => {
+        const categoryName = document.querySelector("#categoryModal input").value.trim();
+        const categoryDesc = document.querySelector("#categoryModal textarea").value.trim();
+
+        if (!categoryName) {
+          alert("Please enter a category name.");
+          return;
+        }
+
+      // Add to categories array
+      categories.push(categoryName);
+
+      // Add new category
+      categories.push({ name: categoryName, count: 0 });
+
+      // Add to Categories Grid (UI)
+      const categoriesGrid = document.querySelector(".categories-grid");
+      const li = document.createElement("li");
+      li.classList.add("category");
+      li.dataset.categoryName = categoryName; // ✅ para ma-match later
+      li.innerHTML = `
+        <div class="category-item">
+          <span class="item-label">${categoryName}</span>
+          <span class="item-count">0 items</span>
+        </div>
+      `;
+      categoriesGrid.appendChild(li);
+
+      // Reset + close modal
+      document.querySelector("#categoryModal input").value = "";
+      document.querySelector("#categoryModal textarea").value = "";
+      document.getElementById("categoryModal").style.display = "none";
+    });
+  </script>
+</body>
+</html>
