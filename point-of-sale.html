@@ -125,56 +125,60 @@
             flex-direction: column;
             background: white;
         }
+
         .main-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 15px 40px 15px 30px;
-            border-bottom: 1px solid var(--pos-border-color);
-            flex-shrink: 0;
-            overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px 15px 30px;
+        border-bottom: 1px solid #ddd;
         }
+
         .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
         }
+
         .back-icon {
-            color: var(--clr-text-name);
-            font-size: 18px;
+        color: var(--clr-text-name);
+        font-size: 18px;
         }
+
         .title {
-            font-size: 22px;
-            font-weight: 500;
-            color: var(--clr-text-dark);
-            margin: 0;
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--clr-text-dark);
+        margin: 0;
         }
+
         .header-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
         }
+
         .notification-icon {
-            font-size: 20px;
-            color: var(--clr-icon-dark);
+        font-size: 20px;
+        color: var(--clr-icon-dark);
         }
+
         .user-profile {
-            width: 32px;
-            height: 32px;
-            background: var(--clr-primary-dark);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: white;
-            font-weight: 500;
+        width: 32px;
+        height: 32px;
+        background: var(--clr-primary-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
         }
+
         .user-profile img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
         }
 
         .pos-body {
@@ -636,6 +640,7 @@
             border: 1px solid var(--pos-primary-red);
             grid-column: 2 / 3;
             padding: 12px 5px;
+            font-size: 13px;
         }
 
         .btn-payment {
@@ -807,13 +812,17 @@
     <script>
         const products = [
             { id: 1, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 3, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 4, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 5, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 6, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 7, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 8, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
-            { id: 9, name: "Pad Thai", price: 399, img: "assets/menu/Pad Thai.jpg" },
+            { id: 3, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 4, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 5, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 6, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 7, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 8, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 9, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 10, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 11, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 12, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
+            { id: 13, name: "Pad Thai", price: 399, img: "pad-thai-placeholder.jpg" },
         ];
 
         // Default cart state
@@ -892,6 +901,7 @@
                 `;
                 orderItemsContainer.appendChild(div);
             });
+
             
             calculateTotals();
         }

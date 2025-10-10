@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Menu Management - Final</title>
+  <title>Menu Management</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -61,7 +61,7 @@
       background: #a83232;
     }
 
-    .menu-management {
+    .inventory-management {
       display: flex;
       min-height: 100vh;
     }
@@ -105,30 +105,30 @@
       margin-bottom: 5px;
     }
     .menu-item a {
-    display: flex;
-    align-items: center;
-    padding: 12px 20px; 
-    gap: 10px;
-    text-decoration: none;
-    color: white;
-    font-size: 14px;
-    font-weight: 400;
-    opacity: 0.7;
-    transition: opacity 0.2s, background 0.2s, border-radius 0.2s;
-    margin: 0 10px;          /* 🔥 para hindi dumikit buong lapad */
-    border-radius: var(--radius-card); /* para rounded kahit hover */
-}
+      display: flex;
+      align-items: center;
+      padding: 12px 20px; 
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.7;
+      transition: opacity 0.2s, background 0.2s, border-radius 0.2s;
+      margin: 0 10px;         
+      border-radius: var(--radius-card);
+    }
 
     .menu-item a:hover {
-        background: rgba(168, 50, 50, 0.8);
-        opacity: 1;
+      background: rgba(168, 50, 50, 0.8);
+      opacity: 1;
     }
 
     .menu-item.active a {
-        background: var(--clr-primary-red);
-        border-radius: var(--radius-card);
-        opacity: 1;
-        font-weight: 500;
+      background: var(--clr-primary-red);
+      border-radius: var(--radius-card);
+      opacity: 1;
+      font-weight: 500;
     }
 
     .menu-icon {
@@ -140,35 +140,48 @@
     /* --- Main Content --- */
     .content {
       flex: 1;
-      padding: 25px 40px 32px 30px;
-      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: white;
     }
     .main-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 30px;
+      padding: 15px 40px 15px 30px;
+      border-bottom: 1px solid #ddd;
     }
+    
+    .page-body {
+      flex: 1;
+      padding: 25px 40px 32px 30px;
+      background: #f5f5f5;
+    }
+
     .header-left {
       display: flex;
       align-items: center;
       gap: 15px;
     }
+
     .back-icon {
       color: #3c3c3c;
       font-size: 18px;
     }
+
     .title {
       font-size: 22px;
       font-weight: 500;
       color: var(--clr-text-dark);
       margin: 0;
     }
+
     .header-right {
       display: flex;
       align-items: center;
       gap: 20px;
     }
+
     .notification-icon {
       font-size: 20px;
       color: var(--clr-icon-dark);
@@ -213,7 +226,7 @@
 
     .category {
       flex: 0 0 150px; 
-      height: 90px; /* same as before */
+      height: 90px;
       background: white;
       border-radius: var(--radius-card);
       box-shadow: 0px 0px 10px rgba(0,0,0,0.05);
@@ -265,7 +278,7 @@
       padding: 12px 0;
       border-bottom: 1px solid var(--clr-border);
       margin-bottom: 10px;
-      background: #f3f3f3; /* gray header background */
+      background: #f3f3f3;
       border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
     .header-col {
@@ -304,7 +317,6 @@
       border-bottom: none;
     }
 
-    /* striping */
     .product-item:nth-child(odd) {
       background: #fafafa;
     }
@@ -381,7 +393,7 @@
       color: var(--clr-primary-red);
     }
     
-     /* Modal Overlay */
+    /* Modal Overlay */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -395,7 +407,7 @@
       overflow: hidden;
     }
 
-        /* Panel */
+    /* Panel */
     .modal-panel {
       background: #fff;
       width: 380px;
@@ -410,7 +422,6 @@
       box-sizing: border-box;
     }
 
-    /* Slide in animation */
     @keyframes slideIn {
       from {
         transform: translateX(100%);
@@ -432,11 +443,10 @@
       margin-bottom: 20px;
     }
 
-    /* body scrollable only inside */
     .modal-body {
       flex: 1;
       overflow-y: auto;
-      overflow-x: hidden; /* ✅ remove horizontal scroll */
+      overflow-x: hidden;
       padding-right: 4px;
     }
 
@@ -467,7 +477,7 @@
     }
 
     .modal-input {
-      width: 100%; /* ✅ take full space without overflow */
+      width: 100%;
       padding: 12px 14px;
       border-radius: 8px;
       border: none;
@@ -475,7 +485,7 @@
       font-family: inherit;
       font-size: 14px;
       margin-bottom: 18px;
-      box-sizing: border-box; /* ✅ important to keep it inside panel */
+      box-sizing: border-box;
     }
     
     .modal-input.textarea {
@@ -488,10 +498,10 @@
       display: flex;
       justify-content: flex-end;
       gap: 15px;
-      margin-top: 10px; /* ✅ gives space right after description */
+      margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid #eee; /* subtle separator */
-      flex-shrink: 0; /* ✅ don’t push footer out of view */
+      border-top: 1px solid #eee;
+      flex-shrink: 0;
     }
     
     .btn-cancel {
@@ -520,10 +530,10 @@
   </style>
 </head>
 <body>
-  <div class="menu-management">
+  <div class="inventory-management">
     <aside class="side-menu">
       <div class="logo">
-        <img src="logo-flame.png" alt="ATIÉRA Logo" />
+        <img src="logo-flame.png" alt="ATIERA Logo" />
       </div>
       <nav class="menu-items">
         <ul>
@@ -534,7 +544,7 @@
             <a href="point-of-sale.html"><i class="fas fa-cash-register menu-icon"></i><span class="menu-label">POS</span></a>
           </li>
           <li class="menu-item active">
-            <a href="#"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Menu</span></a>
+            <a href="menu-management.html"><i class="fas fa-utensils menu-icon"></i><span class="menu-label">Menu</span></a>
           </li>
           <li class="menu-item">
             <a href="#"><i class="fas fa-user-tie menu-icon"></i><span class="menu-label">Staff</span></a>
@@ -559,15 +569,18 @@
       <header class="main-header">
         <div class="header-left">
           <i class="fas fa-chevron-left back-icon"></i>
-          <h1 class="title">Menu Management</h1>
+          <h1 class="title">Inventory</h1>
         </div>
         <div class="header-right">
           <i class="fas fa-bell notification-icon"></i>
-          <div class="user-profile"><span class="user-initials">TD</span></div>
+          <div class="user-profile">
+            <img src="avatar-placeholder.png" alt="User" />
+          </div>
         </div>
       </header>
 
-      <section class="categories-section">
+      <div class="page-body">
+        <section class="categories-section">
         <div class="categories-header">
           <h2 class="section-title">Categories</h2>
           <button class="btn btn-primary">Add New Category</button>
@@ -577,7 +590,7 @@
 
       <section class="products-section">
         <div class="products-action-header">
-          <button class="btn btn-primary" id="openModalMenu">Add Menu Item</button>
+          <button class="btn btn-primary" id="openModalInventory">Add Inventory Item</button>
         </div>
 
         <div class="products-table-header">
@@ -586,8 +599,8 @@
           <div class="header-col name-col">Product Name</div>
           <div class="header-col id-col">Item ID</div>
           <div class="header-col category-col">Category</div>
-          <div class="header-col price-col">Price</div>
-          <div class="header-col availability-col">Availability</div>
+          <div class="header-col price-col">Stock Qty</div>
+          <div class="header-col availability-col">Status</div>
           <div class="header-col actions-col">Actions</div>
         </div>
 
@@ -602,11 +615,9 @@
           <hr class="modal-divider" />
 
           <div class="modal-body">
-            <!-- Category Name -->
             <label class="modal-label">Category Name</label>
             <input type="text" class="modal-input" placeholder="Enter Category name" />
 
-            <!-- Description -->
             <label class="modal-label">Description</label>
             <textarea class="modal-input textarea" placeholder="Write your category description here"></textarea>
           </div>
@@ -618,14 +629,13 @@
         </div>
       </div>
 	
-      <!-- Add New Menu Item Modal -->
-      <div class="modal-overlay" id="menuModal">
+      <!-- Add New Inventory Item Modal -->
+      <div class="modal-overlay" id="inventoryModal">
         <div class="modal-panel">
-          <h2 class="modal-title">Add New Menu Item</h2>
+          <h2 class="modal-title">Add New Inventory Item</h2>
           <hr class="modal-divider" />
 
           <div class="modal-body">
-            <!-- Image Upload -->
             <label class="modal-label">Product Image</label>
             <div class="icon-upload" id="uploadArea">
               <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Upload Icon" />
@@ -633,31 +643,25 @@
               <input type="file" id="productImage" accept="image/*" style="display:none" />
             </div>
 
-            <!-- Product Name -->
             <label class="modal-label">Product Name</label>
             <input type="text" id="productName" class="modal-input" placeholder="Enter product name" />
 
-            <!-- Description -->
             <label class="modal-label">Description</label>
             <textarea id="productDescription" class="modal-input textarea" placeholder="Write product description here"></textarea>
 
-            <!-- Price -->
-            <label class="modal-label">Price</label>
-            <input type="text" id="productPrice" class="modal-input" placeholder="Enter price" />
+            <label class="modal-label">Stock Quantity</label>
+            <input type="number" id="productStock" class="modal-input" placeholder="Enter stock quantity" />
 
-
-            <!-- Category -->
             <label class="modal-label">Category</label>
             <select id="productCategory" class="modal-input"></select>
 
-            <!-- Availability -->
-            <label class="modal-label">Availability</label>
-            <input type="text" id="productAvailability" class="modal-input" value="In Stock" readonly />
+            <label class="modal-label">Status</label>
+            <input type="text" id="productStatus" class="modal-input" value="In Stock" readonly />
           </div>
 
           <div class="modal-footer">
-            <button class="btn-cancel" id="cancelMenuBtn">Cancel</button>
-            <button class="btn-save" id="saveMenuBtn">Save</button>
+            <button class="btn-cancel" id="cancelInventoryBtn">Cancel</button>
+            <button class="btn-save" id="saveInventoryBtn">Save</button>
           </div>
         </div>
       </div>
@@ -676,27 +680,22 @@
       modal.style.display = "none";
     });
 
-    // click outside to close
     modal.addEventListener("click", (e) => {
       if (e.target === modal) {
         modal.style.display = "none";
       }
     });
 
-    // Elements for Menu modal
-    const menuModal = document.getElementById("menuModal");
-    const openMenuBtn = document.getElementById("openModalMenu"); 
-    const cancelMenuBtn = document.getElementById("cancelMenuBtn");
-    const saveMenuBtn = document.getElementById("saveMenuBtn");
+    const inventoryModal = document.getElementById("inventoryModal");
+    const openInventoryBtn = document.getElementById("openModalInventory"); 
+    const cancelInventoryBtn = document.getElementById("cancelInventoryBtn");
+    const saveInventoryBtn = document.getElementById("saveInventoryBtn");
     const productCategorySelect = document.getElementById("productCategory");
     const categorySaveBtn = document.querySelector("#categoryModal .btn-save");
 
-    // Dynamic kapag nag-add ka ng new category)
     let categories = []
 
-    // Open Menu modal
-    openMenuBtn.addEventListener("click", () => {
-      // Clear at reload categories
+    openInventoryBtn.addEventListener("click", () => {
       productCategorySelect.innerHTML = "";
       categories.forEach(cat => {
         let option = document.createElement("option");
@@ -704,15 +703,13 @@
         option.textContent = cat;
         productCategorySelect.appendChild(option);
       });
-      menuModal.style.display = "flex";
+      inventoryModal.style.display = "flex";
     });
 
-    // Close Menu modal
-    cancelMenuBtn.addEventListener("click", () => {
-      menuModal.style.display = "none";
+    cancelInventoryBtn.addEventListener("click", () => {
+      inventoryModal.style.display = "none";
     });
 
-    // Image Upload Preview
     const uploadArea = document.getElementById("uploadArea");
     const productImageInput = document.getElementById("productImage");
     let uploadedImage = "";
@@ -733,15 +730,14 @@
       }
     });
 
-    // Save new menu item
-    saveMenuBtn.addEventListener("click", () => {
+    saveInventoryBtn.addEventListener("click", () => {
       const name = document.getElementById("productName").value;
       const desc = document.getElementById("productDescription").value;
-      const price = document.getElementById("productPrice").value;
+      const stock = document.getElementById("productStock").value;
       const category = document.getElementById("productCategory").value;
-      const availability = document.getElementById("productAvailability").value;
+      const status = document.getElementById("productStatus").value;
 
-      if (!name || !price || !desc) {
+      if (!name || !stock || !desc) {
         alert("Please fill in all required fields.");
         return;
       }
@@ -761,8 +757,8 @@
         </div>
         <div class="item-col id-col">#${Math.floor(Math.random() * 9000) + 1000}</div>
         <div class="item-col category-col">${category}</div>
-        <div class="item-col price-col">₱${price}</div>
-        <div class="item-col availability-col availability-instock">${availability}</div>
+        <div class="item-col price-col">${stock}</div>
+        <div class="item-col availability-col availability-instock">${status}</div>
         <div class="item-col actions-col">
           <i class="fas fa-pencil-alt edit-icon"></i>
           <i class="fas fa-trash-alt delete-icon"></i>
@@ -771,7 +767,6 @@
 
       productsList.appendChild(newItem);
 
-      // Reset modal fields
       uploadedImage = "";
       uploadArea.innerHTML = `
         <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Upload Icon" />
@@ -780,14 +775,13 @@
       `;
       document.getElementById("productName").value = "";
       document.getElementById("productDescription").value = "";
-      document.getElementById("productPrice").value = "";
+      document.getElementById("productStock").value = "";
 
-      menuModal.style.display = "none";
+      inventoryModal.style.display = "none";
 
       const cat = categories.find(c => c.name === category);
       if (cat) {
-        cat.count++; // increment count
-        // Update the category UI
+        cat.count++;
         const li = document.querySelector(`.category[data-category-name="${category}"]`);
         if (li) {
           li.querySelector(".item-count").textContent = `${cat.count} items`;
@@ -795,34 +789,28 @@
       }
     });
 
-      // click outside to close Menu modal
-      menuModal.addEventListener("click", (e) => {
-        if (e.target === menuModal) {
-          menuModal.style.display = "none";
-        }
-      });
+    inventoryModal.addEventListener("click", (e) => {
+      if (e.target === inventoryModal) {
+        inventoryModal.style.display = "none";
+      }
+    });
 
-      //Add New Category Functionality
-      categorySaveBtn.addEventListener("click", () => {
-        const categoryName = document.querySelector("#categoryModal input").value.trim();
-        const categoryDesc = document.querySelector("#categoryModal textarea").value.trim();
+    categorySaveBtn.addEventListener("click", () => {
+      const categoryName = document.querySelector("#categoryModal input").value.trim();
+      const categoryDesc = document.querySelector("#categoryModal textarea").value.trim();
 
-        if (!categoryName) {
-          alert("Please enter a category name.");
-          return;
-        }
+      if (!categoryName) {
+        alert("Please enter a category name.");
+        return;
+      }
 
-      // Add to categories array
       categories.push(categoryName);
-
-      // Add new category
       categories.push({ name: categoryName, count: 0 });
 
-      // Add to Categories Grid (UI)
       const categoriesGrid = document.querySelector(".categories-grid");
       const li = document.createElement("li");
       li.classList.add("category");
-      li.dataset.categoryName = categoryName; // ✅ para ma-match later
+      li.dataset.categoryName = categoryName;
       li.innerHTML = `
         <div class="category-item">
           <span class="item-label">${categoryName}</span>
@@ -831,7 +819,6 @@
       `;
       categoriesGrid.appendChild(li);
 
-      // Reset + close modal
       document.querySelector("#categoryModal input").value = "";
       document.querySelector("#categoryModal textarea").value = "";
       document.getElementById("categoryModal").style.display = "none";
